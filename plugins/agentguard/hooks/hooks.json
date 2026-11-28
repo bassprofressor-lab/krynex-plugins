@@ -1,9 +1,22 @@
 {
-  "description": "AgentGuard: one question to the service before each tool call that runs, writes or fetches.",
+  "description": "AgentGuard: eine Frage an den Dienst vor jedem Werkzeugaufruf, der ausführt, schreibt, sucht oder abruft (Bash, PowerShell, Dateiwerkzeuge, WebFetch, WebSearch), und vor injizierten Skill-Befehlen.",
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit|WebFetch",
+        "matcher": "Bash|PowerShell|Edit|Write|MultiEdit|NotebookEdit|WebFetch|WebSearch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/cyberbrain\" guard",
+            "timeout": 15,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PreSkillShellCommand": [
+      {
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",

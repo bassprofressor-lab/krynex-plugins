@@ -1,5 +1,5 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "krynex-plugins",
   "metadata": {
     "description": "Plugins von Krynex Labs: Cyberbrain (lokales, zitierendes Projekt-Gedächtnis) und AgentGuard (Freigabe vor jedem Werkzeugaufruf eines Agenten)."

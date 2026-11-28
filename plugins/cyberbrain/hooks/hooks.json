@@ -1,5 +1,5 @@
 {
-  "description": "Cyberbrain: the lifecycle hooks `cyberbrain install` writes, run through the plugin's starter; session start as two hooks (each has its own 10,000-character cap), a 30 s timeout on each, and a mod (register.js) for the compaction notice and /recall.",
+  "description": "Cyberbrain: dieselben Hooks wie `cyberbrain install` (Kern 0.12.2): Sitzungsstart als zwei Hooks (je eigene 10.000-Zeichen-Grenze), Unteragenten-Start, Schutz vor Schreiben UND Lesen des Signierschlüssels (Read|Grep), Bash und PowerShell, WebFetch und WebSearch an AgentGuard, injizierte Skill-Befehle (PreSkillShellCommand, ab Claude Code 2.1.332), 30 s Zeitlimit je Hook. Unter Windows braucht der Starter Git Bash.",
   "hooks": {
     "SessionStart": [
       {
@@ -12,6 +12,17 @@
           {
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/cyberbrain\" hook session-context",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/cyberbrain\" hook subagent-start",
             "timeout": 30
           }
         ]
@@ -37,7 +48,7 @@
             "timeout": 30
           }
         ],
-        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|WebFetch"
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell|WebFetch|WebSearch|Read|Grep"
       }
     ],
     "PostToolUse": [
@@ -72,6 +83,18 @@
             "timeout": 30
           }
         ]
+      }
+    ],
+    "PreSkillShellCommand": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/cyberbrain\" hook pre-tool-use",
+            "timeout": 30
+          }
+        ],
+        "matcher": "Bash|PowerShell"
       }
     ]
   },

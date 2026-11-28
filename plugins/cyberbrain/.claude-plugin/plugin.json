@@ -22,5 +22,8 @@
   "documentationUrl": "https://www.krynexlabs.de/cyberbrain/",
   "supportUrl": "https://www.krynexlabs.de/kontakt/",
   "privacyPolicyUrl": "https://www.krynexlabs.de/datenschutz/",
-  "termsOfServiceUrl": "https://www.krynexlabs.de/agb/"
+  "termsOfServiceUrl": "https://www.krynexlabs.de/agb/",
+  "engines": {
+    "claude-code": ">=2.1.332"
+  }
 }
