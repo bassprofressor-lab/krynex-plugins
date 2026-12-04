@@ -1,5 +1,5 @@
 {
-  "description": "Cyberbrain: dieselben Hooks wie `cyberbrain install` (Kern 0.12.3): Sitzungsstart als zwei Hooks (je eigene 10.000-Zeichen-Grenze), Unteragenten-Start, Schutz vor Schreiben UND Lesen des Signierschlüssels (Read|Grep), Bash und PowerShell, WebFetch und WebSearch an AgentGuard, injizierte Skill-Befehle (PreSkillShellCommand, ab Claude Code 2.1.332), 30 s Zeitlimit je Hook. Unter Windows braucht der Starter Git Bash.",
+  "description": "Cyberbrain: dieselben Hooks wie `cyberbrain install` (Kern 0.13.0): Sitzungsstart als zwei Hooks (je eigene 10.000-Zeichen-Grenze), Unteragenten-Start, Schutz vor Schreiben UND Lesen des Signierschlüssels (Read|Grep), Bash und PowerShell, WebFetch und WebSearch an AgentGuard, injizierte Skill-Befehle (PreSkillShellCommand, ab Claude Code 2.1.332), 30 s Zeitlimit je Hook. Unter Windows braucht der Starter Git Bash.",
   "hooks": {
     "SessionStart": [
       {
